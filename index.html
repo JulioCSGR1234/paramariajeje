@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Para ti</title>
+  <meta name="theme-color" content="#070b1a">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <!-- Fondo: circuito nocturno, gradas, reflectores, autos pasando y código flotando -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de inicio con semáforo de salida -->
+  <div id="start" role="dialog" aria-label="Inicio">
+    <div class="start-box">
+      <div class="gantry" aria-hidden="true">
+        <span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span>
+      </div>
+      <button id="startBtn" class="start-btn">toca para arrancar</button>
+    </div>
+  </div>
+
+  <!-- Consola discreta con la letra -->
+  <aside id="console" class="console" aria-live="polite">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">falling.sh</span>
+      <span id="ctime" class="ctime">0:00</span>
+      <button id="cmute" class="cbtn" title="Silenciar">♪</button>
+      <button id="cmin" class="cbtn" title="Minimizar">_</button>
+    </div>
+    <div id="clines" class="lines"></div>
+    <div class="prog"><span id="cprog"></span></div>
+  </aside>
+
+  <!-- Mini mapa del circuito: avanza conforme bajas -->
+  <div id="lap" class="lap" aria-hidden="true">
+    <svg viewBox="0 0 102 72">
+      <path id="lapPath" d="M23.08,5.25 L44.92,8.28 L52,9.21 L59.47,9.88 L63.06,10.33 L72.34,11.63 L88.52,14.03 L91.85,14.71 L92.42,14.93 L92.72,15.19 L92.88,15.6 L92.91,15.98 L92.31,19.98 L92.38,20.33 L92.57,20.65 L94.28,21.57 L94.77,21.83 L95.03,22.24 L95.03,22.63 L94.69,25.13 L94.16,27.36 L93.33,29.53 L92.38,31.49 L84.96,44.08 L76.06,58.04 L75.49,59 L75.41,59.58 L75.52,60.06 L75.79,60.41 L78.44,62.04 L78.71,62.29 L78.74,62.71 L78.56,63.06 L78.1,63.47 L73.14,67.22 L72.64,67.44 L72.23,67.5 L71.85,67.37 L70.94,66.8 L70.79,66.42 L70.79,65.65 L73.06,47.94 L73.03,47.4 L72.8,46.89 L72.46,46.47 L71.93,46.09 L69.28,44.46 L68.33,43.6 L67.76,43.02 L67.19,41.93 L66.58,40.33 L65.98,39.38 L65.3,38.71 L64.54,38.23 L63.52,37.78 L55.33,36.53 L54.42,36.25 L53.86,35.76 L53.59,35.45 L53.37,35 L52.31,31.71 L51.97,31.07 L51.44,30.46 L50.11,29.66 L44.05,26.4 L42.3,25.67 L39.77,25.06 L19.46,22.12 L19.04,21.96 L18.82,21.7 L18.63,21.29 L18.59,20.75 L18.25,15.53 L17.84,11.93 L17.68,11.51 L17.38,11.22 L16.96,11.03 L16.43,11.09 L15.86,11.61 L15.14,12.69 L14.72,13.01 L14.23,13.2 L13.67,13.17 L13.02,12.88 L12.27,12.53 L11.54,12.31 L8.1,11.93 L7.53,11.74 L7.26,11.51 L7.04,11.09 L7,10.68 L7.22,9.69 L7.72,8.38 L8.36,7.29 L9.31,5.98 L10.41,5.08 L11.81,4.38 L13.1,4.03 L14.35,4 L16.16,4.22 L23.08,5.25 Z" />
+      <path id="driven" /><circle id="lapDot" r="3.2" cx="22" cy="60" />
+    </svg>
+    <span id="lapTxt" class="mono">CDMX · 0%</span>
+  </div>
+
+  <main id="story">
+    <!-- INTRO -->
+    <section class="scene hero">
+      <p class="tag reveal">// para ti</p>
+      <h1 class="reveal">Hay algo que te quiero decir<br>con todo mi corazón.</h1>
+      <p class="reveal dim">Desliza despacio ↓</p>
+    </section>
+
+    <section class="chapter">
+      <div class="figwrap"><canvas class="pix" data-fig="artist" role="img" aria-label="Chico mirando hacia abajo entre notas musicales"></canvas></div>
+      <div class="textcol">
+        <h2>Perdón si me fui de la nada</h2>
+        <p>No es algo que quisiera hacer a propósito. Más que nada fue que se me atravesaron muchas situaciones durante septiembreee.</p>
+      </div>
+    </section>
+
+    <section class="chapter flip">
+      <div class="figwrap"><canvas class="pix" data-fig="piloto" role="img" aria-label="Piloto junto a su monoplaza"></canvas></div>
+      <div class="textcol">
+        <h2>Situaciones y contratiempos</h2>
+        <p>Entre que empezaron a encargar algo de tarea, situaciones diversas, ir al gym y todo eso, como que entré en un modo de mejor enfocarme en mí, aunque suene cliché, jaja.</p>
+        <p>Entonces tomé la decisión de mejor no hablar con nadie, nada más con mis amigos del salón. O sea, corté todo tipo de lazo y conversación que tenía con diferentes personas y pos tmbn contigo.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="figwrap"><canvas class="pix" data-fig="copa" role="img" aria-label="Jugador besando la Copa del Mundo"></canvas></div>
+      <div class="textcol">
+        <h2>Desde la distancia</h2>
+        <p>Me daba felicidad (y lo digo de vdd) ver tus logros durante el semestre. Desde las dos notas laudatorias que una vez me habías contado que querías que te dieran. Sacaste un buen promedio en ambas, a pesar de que luego dices q no eres inteligente (que sí lo eres).</p>
+        <p>Hasta lo más reciente, que me enteré de que tú y tu equipo fueron seleccionados para ir a Coatza a un congreso.</p>
+        <p>Pq Cristóbal primero nos había dicho que todos los de tu salón habían metido solicitud y se las aceptaron, pero que iba a revisar cuáles eran aptos y cuáles no habían sido hechos con IA.</p>
+        <p>Y ya nos mostró los que iban a ir y pues me alegró mucho en ese momento ver tu nombre en la lista.</p>
+        <p>Y a lo mejor no lo creas o a lo mejor sí, pero desde que te conozco sé que eres una chica muy inteligente y me da felicidad ver tus triunfos. Ojalá sigas así.</p>
+      </div>
+    </section>
+
+    <section class="chapter flip">
+      <div class="figwrap">
+        <div class="library" role="img" aria-label="Tres libros de tapa dura con detalles dorados y separadores">
+          <div class="stack">
+            <div class="volume"></div><div class="volume"></div><div class="volume"></div>
+          </div>
+        </div>
+      </div>
+      <div class="textcol">
+        <h2>De todas las personas</h2>
+        <p>Con las que dejé de hablar, la única con la que sí he querido volver a hablar eres tú, porqueee puesss desde octubre me entró el arrepentimiento, la vdd, no te miento.</p>
+        <p>Pero dije «no es el momento», ya que ahí se empezó a poner el semestre más pesadooo y mejor decidí esperarme hasta salir de vacaciones para hacer esto.</p>
+        <p>Porque, como te lo dije en WhatsApp, se me hace más real hacer todo esto y relatar el porqué dejé de hablar y todo lo que hubo de por medio, haciendo toda esta página de una forma más sincera.</p>
+        <p>Siento que un simple texto de WhatsApp no reflejaría las ganas de volver a hablar contigo, pq me importas, aunque no lo creas. Y pues por eso hice todo esto.</p>
+      </div>
+    </section>
+
+    <section class="scene final">
+      <canvas class="pix" data-fig="trio" role="img" aria-label="Los tres chicos con el símbolo de retroceso"></canvas>
+      <p class="apology">Espero que puedas perdonarme por haberte dejado de hablar en estos meses.</p>
+      <h2>¿Podemos volver a hablar así como antes?</h2>
+      <div class="choices reveal">
+        <button data-choice="si" class="choice">Sí</button>
+        <button data-choice="no" class="choice">No</button>
+      </div>
+      <small class="notice">Al elegir, me llegará tu respuesta.</small>
+      <p id="answer" class="answer" role="status"></p>
+    </section>
+  </main>
+
+  <audio id="song" src="falling.mp3" preload="auto" loop></audio>
+  <script src="letra.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
+<!-- Adapted track coordinates from https://github.com/bacinger/f1-circuits (mx-1962).
+MIT License. Copyright (c) 2019-2025 Tomislav Bacinger
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
