@@ -327,7 +327,7 @@ class Figure {
   }
   resize(){
     if(!this.img.naturalWidth)return;
-    const n=this.cv.width=this.cv.height=Math.min(960,Math.round((this.cv.clientWidth||360)*DPR));
+    const n=this.cv.width=this.cv.height=Math.min(560,Math.round((this.cv.clientWidth||360)*Math.min(DPR,1.5)));
     const layer=this.layer=document.createElement("canvas");
     layer.width=layer.height=n;
     const c=layer.getContext("2d");
@@ -339,11 +339,18 @@ class Figure {
     c.drawImage(this.img,0,0,width,height);
     c.resetTransform();
     const data=c.getImageData(0,0,n,n).data;
-    const step=this.step=Math.max(2,Math.round(n/180));
+    const step=this.step=Math.max(3,Math.ceil(n/(innerWidth<800?105:145)));
     this.dots=[];
+    this.pixelLayer=document.createElement("canvas");
+    this.pixelLayer.width=this.pixelLayer.height=n;
+    const px=this.pixelLayer.getContext("2d");
     for(let j=0;j<n;j+=step)for(let i=0;i<n;i+=step){
       const k=4*(Math.min(n-1,j+(step>>1))*n+Math.min(n-1,i+(step>>1)));
-      if(data[k+3]>110)this.dots.push({x:i,y:j,dx:rand(-.52,.52)*n,dy:rand(.25,.95)*n,delay:rand(0,1.8),ox:0,oy:0,color:"rgb("+data[k]+","+data[k+1]+","+data[k+2]+")"});
+      if(data[k+3]>110){
+        const color="rgb("+data[k]+","+data[k+1]+","+data[k+2]+")";
+        this.dots.push({x:i,y:j,dx:rand(-.52,.52)*n,dy:rand(.25,.95)*n,delay:rand(0,1.8),ox:0,oy:0,color});
+        px.fillStyle=color;px.fillRect(i,j,step,step);
+      }
     }
     this.t0=T;
   }
@@ -358,7 +365,10 @@ class Figure {
     const dt=Math.min(.05,Math.max(.001,T-(this.lastFrame??T-.016)));
     this.lastFrame=T;
     const ease=1-Math.exp(-dt*11);
-    for(const d of this.dots){
+    if(age>6.7&&!pointer){
+      c.globalAlpha=1;
+      c.drawImage(this.pixelLayer,0,0);
+    }else for(const d of this.dots){
       const f=Math.max(0,1-Math.max(0,age-d.delay)/4.8)**3;
       const dx=pointer?d.x/n-pointer[0]:1,dy=pointer?d.y/n-pointer[1]:1;
       const distance=Math.hypot(dx,dy),force=Math.max(0,1-distance/.14);
