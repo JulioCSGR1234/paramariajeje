@@ -216,7 +216,7 @@ main, .choice { font-family:var(--mono); }
 .bottom { transform:translateZ(-.85em) rotateX(180deg); }
 .volume:last-child .cover { background:#161a3b; overflow:hidden; }
 .volume:last-child .cover::before { content:none; }
-.volume:last-child .cover::after { content:""; width:7em; height:10em; left:50%; top:50%; transform:translate(-50%,-50%) rotate(90deg); background:url("img/portada-harry.jpeg") center / 100% 100% no-repeat; image-rendering:pixelated; }
+.volume:last-child .cover::after { content:""; width:7em; height:10em; left:50%; top:50%; transform:translate(-50%,-50%) rotate(90deg); background:url("img/portada-harry-lite.jpg") center / 100% 100% no-repeat; image-rendering:pixelated; }
 .volume .spine,.volume .head { height:1.7em; top:calc(50% - .85em); }
 .spine { transform:translateY(3.5em) rotateX(-90deg); border-radius:.14em;
   box-shadow:inset 0 -.28em .35em #03031980,inset 0 .09em #ffebb655; }
